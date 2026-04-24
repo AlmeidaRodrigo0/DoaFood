@@ -1,0 +1,645 @@
+/* ============================================================
+   DoaFood — cadastro.css
+   Folha de estilos da tela de cadastro
+   Estrutura: assets/css/cadastro.css
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   1. VARIÁVEIS GLOBAIS (design tokens do DoaFood)
+---------------------------------------------------------- */
+:root {
+  /* Paleta principal */
+  --verde:          #2e7d32;
+  --verde-escuro:   #1b5e20;
+  --verde-claro:    #e8f5e9;
+  --laranja:        #f57c00;
+  --laranja-escuro: #e65100;
+  --laranja-claro:  #fff3e0;
+
+  /* Neutros */
+  --branco:    #ffffff;
+  --cinza-100: #f5f5f5;
+  --cinza-200: #eeeeee;
+  --cinza-400: #bdbdbd;
+  --cinza-600: #757575;
+  --cinza-900: #212121;
+
+  /* Feedback */
+  --erro:    #c62828;
+  --sucesso: #2e7d32;
+
+  /* Tipografia */
+  --font-corpo:     'Nunito', sans-serif;
+  --font-destaque:  'Playfair Display', serif;
+
+  /* Espaçamento base */
+  --radius:  12px;
+  --radius-lg: 20px;
+  --shadow:  0 4px 24px rgba(0,0,0,.10);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.07);
+
+  /* Transição padrão */
+  --transition: .2s ease;
+}
+
+/* ----------------------------------------------------------
+   2. RESET MÍNIMO
+---------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-corpo);
+  color: var(--cinza-900);
+  background: var(--cinza-100);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--verde);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover { color: var(--verde-escuro); }
+
+ul { list-style: none; }
+
+img, svg { display: block; max-width: 100%; }
+
+/* ----------------------------------------------------------
+   3. NAVBAR
+---------------------------------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  height: 64px;
+  background: var(--branco);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-family: var(--font-corpo);
+  font-size: 1.3rem;
+  color: var(--cinza-900);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.logo-icon { font-size: 1.5rem; }
+.logo-text strong { color: var(--verde); }
+
+/* Links de navegação */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--cinza-600);
+  padding: .25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--verde);
+  border-color: var(--verde);
+}
+
+/* Botão de outline no nav */
+.btn-outline {
+  padding: .4rem 1rem !important;
+  border: 2px solid var(--verde) !important;
+  border-radius: 50px !important;
+  color: var(--verde) !important;
+  border-bottom: 2px solid var(--verde) !important;
+}
+
+.btn-outline:hover {
+  background: var(--verde);
+  color: var(--branco) !important;
+}
+
+/* ----------------------------------------------------------
+   4. LAYOUT PRINCIPAL (two-column hero + form)
+---------------------------------------------------------- */
+.main-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  min-height: calc(100dvh - 64px - 56px);
+}
+
+/* ----------------------------------------------------------
+   5. PAINEL HERO (esquerda)
+---------------------------------------------------------- */
+.hero-panel {
+  position: relative;
+  background: var(--verde);
+  color: var(--branco);
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+  overflow: hidden;
+}
+
+/* Blob decorativo de fundo */
+.hero-blob {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  background: rgba(255,255,255,.06);
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+  bottom: -120px;
+  right: -100px;
+  pointer-events: none;
+}
+
+.hero-text h2 {
+  font-family: var(--font-destaque);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  line-height: 1.2;
+  margin-bottom: .75rem;
+}
+
+.hero-text p {
+  font-size: 1.05rem;
+  opacity: .85;
+  max-width: 28ch;
+}
+
+/* Lista de features */
+.hero-features {
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+}
+
+.hero-features li {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: .95rem;
+  font-weight: 600;
+  opacity: .9;
+}
+
+.hero-features i {
+  font-size: 1.2rem;
+  color: var(--laranja);
+  flex-shrink: 0;
+}
+
+/* ----------------------------------------------------------
+   6. PAINEL DO FORMULÁRIO (direita)
+---------------------------------------------------------- */
+.form-panel {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+  overflow-y: auto;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--branco);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem;
+}
+
+/* Cabeçalho do formulário */
+.form-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.form-badge {
+  display: inline-block;
+  background: var(--laranja-claro);
+  color: var(--laranja-escuro);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: .3rem .75rem;
+  border-radius: 50px;
+  margin-bottom: .75rem;
+}
+
+.form-header h1 {
+  font-family: var(--font-destaque);
+  font-size: 1.9rem;
+  color: var(--cinza-900);
+  margin-bottom: .4rem;
+}
+
+.form-header p {
+  color: var(--cinza-600);
+  font-size: .92rem;
+}
+
+/* ----------------------------------------------------------
+   7. FIELDSETS E LEGENDAS
+---------------------------------------------------------- */
+fieldset {
+  border: none;
+  margin-bottom: 1.75rem;
+}
+
+legend {
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--cinza-600);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+}
+
+/* Linha decorativa após a legenda */
+legend::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--cinza-200);
+}
+
+/* ----------------------------------------------------------
+   8. GRUPOS DE CAMPOS
+---------------------------------------------------------- */
+.field-group {
+  margin-bottom: 1.1rem;
+}
+
+label:not(.radio-card):not(.checkbox-label) {
+  display: block;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--cinza-900);
+  margin-bottom: .4rem;
+}
+
+label span[aria-hidden] { color: var(--laranja); }
+
+/* Wrapper com ícone interno */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper i:first-child {
+  position: absolute;
+  left: .85rem;
+  color: var(--cinza-400);
+  font-size: 1.05rem;
+  pointer-events: none;
+  transition: color var(--transition);
+}
+
+/* Campos de texto */
+.input-wrapper input {
+  width: 100%;
+  padding: .75rem 1rem .75rem 2.5rem;
+  border: 2px solid var(--cinza-200);
+  border-radius: var(--radius);
+  font-family: var(--font-corpo);
+  font-size: .95rem;
+  color: var(--cinza-900);
+  background: var(--cinza-100);
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+
+.input-wrapper input::placeholder { color: var(--cinza-400); }
+
+/* Focus */
+.input-wrapper input:focus {
+  border-color: var(--verde);
+  background: var(--branco);
+  box-shadow: 0 0 0 3px rgba(46,125,50,.12);
+}
+
+.input-wrapper input:focus + .toggle-password ~ i,
+.input-wrapper input:focus ~ i:first-child,
+.input-wrapper:focus-within i:first-child {
+  color: var(--verde);
+}
+
+/* Estado inválido */
+.input-wrapper input.invalid {
+  border-color: var(--erro);
+  background: #fff8f8;
+}
+
+/* Botão de visibilidade da senha */
+.toggle-password {
+  position: absolute;
+  right: .85rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--cinza-400);
+  font-size: 1.05rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: color var(--transition);
+}
+
+.toggle-password:hover { color: var(--verde); }
+
+/* ----------------------------------------------------------
+   9. INDICADOR DE FORÇA DE SENHA
+---------------------------------------------------------- */
+.strength-bar {
+  height: 4px;
+  background: var(--cinza-200);
+  border-radius: 99px;
+  margin: .4rem 0 .2rem;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: var(--erro);
+  transition: width .35s ease, background .35s ease;
+}
+
+/* ----------------------------------------------------------
+   10. MENSAGENS DE ERRO E DICA
+---------------------------------------------------------- */
+.field-error {
+  display: block;
+  font-size: .78rem;
+  color: var(--erro);
+  margin-top: .3rem;
+  min-height: 1em;
+}
+
+.field-hint {
+  display: block;
+  font-size: .78rem;
+  color: var(--cinza-600);
+  margin-top: .2rem;
+}
+
+/* ----------------------------------------------------------
+   11. RADIO CARDS (tipo de conta)
+---------------------------------------------------------- */
+.radio-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .75rem;
+}
+
+.radio-card {
+  cursor: pointer;
+  border: 2px solid var(--cinza-200);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.radio-card input[type="radio"] {
+  /* Oculto visualmente, mas acessível */
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.radio-card span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .45rem;
+  padding: .85rem .5rem;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--cinza-600);
+  text-align: center;
+  transition: background var(--transition), color var(--transition);
+}
+
+.radio-card span i {
+  font-size: 1.5rem;
+  color: var(--cinza-400);
+  transition: color var(--transition);
+}
+
+/* Hover */
+.radio-card:hover {
+  border-color: var(--verde);
+}
+
+.radio-card:hover span { color: var(--verde); }
+.radio-card:hover span i { color: var(--verde); }
+
+/* Selecionado */
+.radio-card input:checked + span {
+  background: var(--verde-claro);
+  color: var(--verde);
+}
+
+.radio-card input:checked + span i { color: var(--verde); }
+
+.radio-card:has(input:checked) {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(46,125,50,.12);
+}
+
+/* ----------------------------------------------------------
+   12. CHECKBOX DE TERMOS
+---------------------------------------------------------- */
+.terms-group { margin-bottom: 1.5rem; }
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  cursor: pointer;
+  font-size: .87rem;
+  color: var(--cinza-600);
+  line-height: 1.5;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: .1rem;
+  accent-color: var(--verde);
+  cursor: pointer;
+}
+
+.checkbox-label a {
+  color: var(--laranja);
+  font-weight: 700;
+}
+
+.checkbox-label a:hover { color: var(--laranja-escuro); }
+
+/* ----------------------------------------------------------
+   13. BOTÃO PRIMÁRIO
+---------------------------------------------------------- */
+.btn-primary {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  padding: .9rem 1.5rem;
+  background: var(--laranja);
+  color: var(--branco);
+  font-family: var(--font-corpo);
+  font-size: 1rem;
+  font-weight: 800;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  letter-spacing: .02em;
+}
+
+.btn-primary i { font-size: 1.1rem; }
+
+.btn-primary:hover {
+  background: var(--laranja-escuro);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(245,124,0,.3);
+}
+
+.btn-primary:active { transform: translateY(0); }
+
+.btn-primary:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ----------------------------------------------------------
+   14. LINK PARA LOGIN
+---------------------------------------------------------- */
+.login-link {
+  text-align: center;
+  margin-top: 1.25rem;
+  font-size: .88rem;
+  color: var(--cinza-600);
+}
+
+.login-link a {
+  color: var(--verde);
+  font-weight: 700;
+}
+
+/* ----------------------------------------------------------
+   15. RODAPÉ
+---------------------------------------------------------- */
+.footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: .8rem;
+  color: var(--cinza-600);
+  background: var(--branco);
+  border-top: 1px solid var(--cinza-200);
+}
+
+/* ----------------------------------------------------------
+   16. RESPONSIVIDADE
+---------------------------------------------------------- */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+
+  /* Painel hero vira banner compacto no topo */
+  .hero-panel {
+    padding: 1.75rem 1.5rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .hero-blob { display: none; }
+
+  .hero-text h2 { font-size: 1.3rem; }
+  .hero-text p  { display: none; }
+
+  .hero-features {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 580px) {
+  .navbar {
+    padding: 0 1rem;
+  }
+
+  /* Esconde os links de nav no mobile (apenas logo + botão entrar) */
+  .nav-links li:not(:last-child) {
+    display: none;
+  }
+
+  .hero-panel {
+    flex-direction: column;
+    padding: 1.25rem 1rem;
+  }
+
+  .hero-features { display: none; }
+
+  .form-panel {
+    padding: 1.25rem 1rem;
+  }
+
+  .form-card {
+    padding: 1.75rem 1.25rem;
+    border-radius: var(--radius);
+    box-shadow: none;
+    border: 1px solid var(--cinza-200);
+  }
+
+  /* Radio cards em coluna no mobile */
+  .radio-group {
+    grid-template-columns: 1fr;
+  }
+}

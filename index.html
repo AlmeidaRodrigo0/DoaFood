@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro — DoaFood</title>
+
+  <!-- Google Fonts: Nunito (corpo) + Playfair Display (destaque) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Ícones leves via Phosphor Icons (CDN) -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <link rel="stylesheet" href="./assets/css/cadastro.css" />
+</head>
+
+<body>
+
+  <!-- =========================================================
+       CABEÇALHO / NAVBAR
+  ========================================================= -->
+  <header class="navbar">
+    <a href="index.html" class="logo" aria-label="Ir para a página inicial do DoaFood">
+           <span class="logo-text">Doa<strong>Food</strong></span>
+    </a>
+
+    <nav aria-label="Navegação principal">
+      <ul class="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="doacoes.html">Doações</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="login.html" class="btn-outline">Entrar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       CONTEÚDO PRINCIPAL
+  ========================================================= -->
+  <main class="main-content">
+
+    <!-- Lado esquerdo: ilustração / apresentação -->
+    <aside class="hero-panel" aria-hidden="true">
+      <div class="hero-blob"></div>
+      <div class="hero-text">
+        <h2>Cada doação<br/>alimenta uma<br/>esperança.</h2>
+        <p>Cadastre‑se e conecte quem tem a quem precisa.</p>
+      </div>
+      <ul class="hero-features">
+        <li><i class="ph ph-heart"></i> Doe alimentos localmente</li>
+        <li><i class="ph ph-map-pin"></i> Encontre pontos de coleta</li>
+        <li><i class="ph ph-handshake"></i> Conecte famílias à comida</li>
+      </ul>
+    </aside>
+
+    <!-- Lado direito: formulário -->
+    <section class="form-panel">
+      <div class="form-card">
+
+        <!-- Título do formulário -->
+        <header class="form-header">
+          <span class="form-badge">Novo por aqui?</span>
+          <h1>Criar conta</h1>
+          <p>Preencha os dados abaixo para começar a fazer a diferença.</p>
+        </header>
+
+        <!-- Formulário de cadastro -->
+        <form
+          id="formCadastro"
+          action="#"
+          method="post"
+          novalidate
+          aria-label="Formulário de cadastro"
+        >
+
+          <!-- ----- Dados pessoais ----- -->
+          <fieldset>
+            <legend>Dados Pessoais</legend>
+
+            <!-- Nome completo -->
+            <div class="field-group">
+              <label for="nomeCompleto">Nome completo <span aria-hidden="true">*</span></label>
+              <div class="input-wrapper">
+                <i class="ph ph-user" aria-hidden="true"></i>
+                <input
+                  type="text"
+                  id="nomeCompleto"
+                  name="nomeCompleto"
+                  placeholder="Seu nome completo"
+                  autocomplete="name"
+                  required
+                  aria-required="true"
+                />
+              </div>
+              <span class="field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- E-mail -->
+            <div class="field-group">
+              <label for="email">E-mail <span aria-hidden="true">*</span></label>
+              <div class="input-wrapper">
+                <i class="ph ph-envelope" aria-hidden="true"></i>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="seuemail@exemplo.com"
+                  autocomplete="email"
+                  required
+                  aria-required="true"
+                />
+              </div>
+              <span class="field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- CPF -->
+            <div class="field-group">
+              <label for="cpf">CPF <span aria-hidden="true">*</span></label>
+              <div class="input-wrapper">
+                <i class="ph ph-identification-card" aria-hidden="true"></i>
+                <input
+                  type="text"
+                  id="cpf"
+                  name="cpf"
+                  placeholder="000.000.000-00"
+                  maxlength="14"
+                  inputmode="numeric"
+                  required
+                  aria-required="true"
+                />
+              </div>
+              <span class="field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Telefone -->
+            <div class="field-group">
+              <label for="telefone">Telefone</label>
+              <div class="input-wrapper">
+                <i class="ph ph-phone" aria-hidden="true"></i>
+                <input
+                  type="tel"
+                  id="telefone"
+                  name="telefone"
+                  placeholder="(00) 00000-0000"
+                  maxlength="15"
+                  inputmode="numeric"
+                  autocomplete="tel"
+                />
+              </div>
+              <span class="field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+          </fieldset>
+
+          <!-- ----- Segurança ----- -->
+          <fieldset>
+            <legend>Segurança</legend>
+
+            <!-- Senha -->
+            <div class="field-group">
+              <label for="senha">Senha <span aria-hidden="true">*</span></label>
+              <div class="input-wrapper">
+                <i class="ph ph-lock" aria-hidden="true"></i>
+                <input
+                  type="password"
+                  id="senha"
+                  name="senha"
+                  placeholder="Mínimo 8 caracteres"
+                  minlength="8"
+                  required
+                  aria-required="true"
+                  aria-describedby="senhaHint"
+                />
+                <button
+                  type="button"
+                  class="toggle-password"
+                  aria-label="Mostrar ou ocultar senha"
+                  data-target="senha"
+                >
+                  <i class="ph ph-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <!-- Indicador de força da senha -->
+              <div class="strength-bar" aria-hidden="true">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+              <small id="senhaHint" class="field-hint">Use letras, números e símbolos.</small>
+              <span class="field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Confirmar senha -->
+            <div class="field-group">
+              <label for="confirmarSenha">Confirmar senha <span aria-hidden="true">*</span></label>
+              <div class="input-wrapper">
+                <i class="ph ph-lock-key" aria-hidden="true"></i>
+                <input
+                  type="password"
+                  id="confirmarSenha"
+                  name="confirmarSenha"
+                  placeholder="Repita a senha"
+                  required
+                  aria-required="true"
+                />
+                <button
+                  type="button"
+                  class="toggle-password"
+                  aria-label="Mostrar ou ocultar confirmação de senha"
+                  data-target="confirmarSenha"
+                >
+                  <i class="ph ph-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span class="field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+          </fieldset>
+
+          <!-- ----- Perfil ----- -->
+          <fieldset>
+            <legend>Perfil de uso</legend>
+
+            <!-- Tipo de usuário -->
+            <div class="field-group">
+              <label id="labelTipo">Quero me cadastrar como <span aria-hidden="true">*</span></label>
+              <div class="radio-group" role="radiogroup" aria-labelledby="labelTipo">
+                <label class="radio-card">
+                  <input type="radio" name="tipoConta" value="doador" required />
+                  <span>
+                    <i class="ph ph-gift" aria-hidden="true"></i>
+                    Doador
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="tipoConta" value="receptor" />
+                  <span>
+                    <i class="ph ph-hand-heart" aria-hidden="true"></i>
+                    Receptor
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="tipoConta" value="ong" />
+                  <span>
+                    <i class="ph ph-buildings" aria-hidden="true"></i>
+                    ONG / Instituição
+                  </span>
+                </label>
+              </div>
+              <span class="field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+          </fieldset>
+
+          <!-- ----- Termos ----- -->
+          <div class="field-group terms-group">
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                id="aceitarTermos"
+                name="aceitarTermos"
+                required
+                aria-required="true"
+              />
+              <span>
+                Li e aceito os
+                <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a>
+                e a
+                <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.
+              </span>
+            </label>
+            <span class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <!-- Botão de submit -->
+          <button type="submit" class="btn-primary" id="btnCadastrar">
+            <i class="ph ph-user-plus" aria-hidden="true"></i>
+            Criar minha conta
+          </button>
+
+          <!-- Link para login -->
+          <p class="login-link">
+            Já tem uma conta?
+            <a href="login.html">Entrar agora</a>
+          </p>
+
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./script/cadastro.js"></script>
+</body>
+</html>
